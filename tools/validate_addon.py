@@ -69,7 +69,11 @@ controller_files = (RP / "animation_controllers").rglob("*.json") if (RP / "anim
 for path in controller_files:
     data = load_json(path)
     if isinstance(data, dict):
-        controller_names.update(data.get("animation_controllers", {}).keys())
+        names = list(data.get("animation_controllers", {}).keys())
+        for name in names:
+            if name in controller_names:
+                errors.append(f"Duplicate animation controller identifier: {name}")
+            controller_names.add(name)
 
 # Verify the client entity's texture, geometry, animation aliases, and scripts.
 client_entity_path = RP / "entity/delorean.entity.json"
@@ -89,6 +93,22 @@ else:
             errors.append(f"Missing geometry file: {geometry_path.relative_to(ROOT)}")
         else:
             geometry = load_json(geometry_path)
+            if geometry:
+                for model in geometry.get("minecraft:geometry", []):
+                    desc_model = model.get("description", {})
+                    tw = desc_model.get("texture_width", 0)
+                    th = desc_model.get("texture_height", 0)
+                    for bone in model.get("bones", []):
+                        for cube in bone.get("cubes", []):
+                            uv = cube.get("uv")
+                            if not isinstance(uv, dict):
+                                errors.append(f"Cube in bone '{bone.get('name')}' does not use per-face UV mapping")
+                                continue
+                            for face, face_uv in uv.items():
+                                pos = face_uv.get("uv", [])
+                                size = face_uv.get("uv_size", [])
+                                if len(pos) != 2 or len(size) != 2 or pos[0] < 0 or pos[1] < 0 or size[0] <= 0 or size[1] <= 0 or pos[0] + size[0] > tw or pos[1] + size[1] > th:
+                                    errors.append(f"UV out of bounds on {bone.get('name')}.{face}")
             if geometry_id and geometry:
                 identifiers = {
                     model.get("description", {}).get("identifier")

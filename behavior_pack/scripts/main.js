@@ -107,6 +107,18 @@ world.beforeEvents.playerInteractWithEntity.subscribe((event) => {
 
   const player = event.player;
   const target = event.target;
+  // Only consume the interaction when it is the requested door action.
+  // Other interactions remain available for entering the vehicle.
+  let doorsOpen = false;
+  try {
+    doorsOpen = target.getProperty("feuerpheoniy:doors_open") === true;
+  } catch {
+    return;
+  }
+
+  const isDoorAction = (!doorsOpen && !player.isSneaking) || (doorsOpen && player.isSneaking);
+  if (!isDoorAction) return;
+
   event.cancel = true;
   system.run(() => void showDoorButton(player, target));
 });
