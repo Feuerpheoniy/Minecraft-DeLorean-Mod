@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.feuerpheoniy.delorean.doors": {
+      "initial_state": "closed",
+      "states": {
+        "closed": {
+          "transitions": [
+            {
+              "opening": "query.property('feuerpheoniy:doors_open')"
+            }
+          ]
+        },
+        "opening": {
+          "animations": [
+            "doors_open"
+          ],
+          "transitions": [
+            {
+              "open": "query.any_animation_finished"
+            }
+          ]
+        },
+        "open": {
+          "animations": [
+            "doors_hold"
+          ],
+          "transitions": [
+            {
+              "closing": "!query.property('feuerpheoniy:doors_open')"
+            }
+          ]
+        },
+        "closing": {
+          "animations": [
+            "doors_close"
+          ],
+          "transitions": [
+            {
+              "closed": "query.any_animation_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
