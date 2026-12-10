@@ -6,6 +6,7 @@ A Minecraft Bedrock add-on project for an original DeLorean-inspired time machin
 
 - Behavior Pack and Resource Pack structure
 - DeLorean entity definition with a driver seat
+- Driver speedometer displays km/h and mph, with an explicit 88 mph threshold indicator
 - Expanded low-poly DMC-12 geometry with front/rear fascia, gullwing-door outlines, side trim, wheels, and rear time-machine hardware
 - 64x64 vehicle texture and custom 64x64 spawn-egg icon
 - Item texture atlas points to the custom spawn-egg icon
@@ -34,4 +35,4 @@ The door state is synchronized to the Resource Pack. The client entity uses the 
 
 ## Known limitations
 
-This is an early development build, not yet verified in-game. The vehicle texture and spawn-egg icon are first-pass pixel-art assets; the geometry is still a blockout rather than a detailed DMC-12 model. Driving behavior, functional time circuits, and the 88 mph time-travel sequence are not implemented yet. Gullwing-door animation wiring has been added, but it still needs an in-game test. The project targets the Bedrock 26.x format family, but exact engine compatibility must be confirmed with an in-game test.
+This is an early development build, not yet verified in-game. The vehicle texture and spawn-egg icon are first-pass pixel-art assets; the geometry is still a blockout rather than a detailed DMC-12 model. The current driver speedometer is informational only: reaching 88 mph displays a threshold indicator, but it does not trigger time travel. Full acceleration/steering tuning, functional time circuits, and the 88 mph time-travel sequence are not implemented yet. Gullwing-door animation wiring has been added, but it still needs an in-game test. The project targets the Bedrock 26.x format family, but exact engine compatibility must be confirmed with an in-game test.
