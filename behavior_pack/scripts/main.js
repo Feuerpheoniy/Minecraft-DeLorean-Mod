@@ -6,7 +6,9 @@ const MAX_LOOK_DISTANCE = 6;
 const playersWithPrompt = new Set();
 const playersWithOpenForm = new Set();
 const SPEED_BAR_SEGMENTS = 10;
-const SPEED_BAR_MAX_KMH = 140; // approximately 88 mph
+const TIME_TRAVEL_SPEED_MPH = 88;
+const KMH_PER_MPH = 1.609344;
+const TIME_TRAVEL_SPEED_KMH = TIME_TRAVEL_SPEED_MPH * KMH_PER_MPH;
 
 function getLookedAtDeLorean(player) {
   try {
@@ -34,10 +36,12 @@ function showSpeedometer(player, car) {
     speedKmh = Math.sqrt(velocity.x ** 2 + velocity.y ** 2 + velocity.z ** 2) * 20 * 3.6;
   } catch {}
 
-  const progress = Math.max(0, Math.min(1, speedKmh / SPEED_BAR_MAX_KMH));
+  const progress = Math.max(0, Math.min(1, speedKmh / TIME_TRAVEL_SPEED_KMH));
   const filled = Math.round(progress * SPEED_BAR_SEGMENTS);
   const bar = "§a" + "▮".repeat(filled) + "§7" + "▯".repeat(SPEED_BAR_SEGMENTS - filled);
-  player.onScreenDisplay.setActionBar(`§l§bDELOREAN §r ${bar} §f${Math.round(speedKmh)} km/h`);
+  const speedMph = speedKmh / KMH_PER_MPH;
+  const threshold = speedMph >= TIME_TRAVEL_SPEED_MPH ? "§b88 MPH ERREICHT" : `§7Noch ${Math.max(0, Math.ceil(TIME_TRAVEL_SPEED_MPH - speedMph))} mph bis 88`;
+  player.onScreenDisplay.setActionBar(`§l§bDELOREAN §r ${bar} §f${Math.round(speedKmh)} km/h · ${Math.round(speedMph)} mph  ${threshold}`);
 }
 
 system.runInterval(() => {
