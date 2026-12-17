@@ -94,7 +94,7 @@ async function showDoorButton(player, car) {
       .button(action);
 
     const response = await form.show(player);
-    if (response.canceled || response.selection !== 0 || !car.isValid) return;
+    if (response.canceled || response.selection !== 0 || !car.isValid()) return;
 
     car.triggerEvent(doorsOpen
       ? "feuerpheoniy:close_doors"
