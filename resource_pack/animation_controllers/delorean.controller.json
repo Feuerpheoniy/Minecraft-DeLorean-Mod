@@ -17,7 +17,7 @@
           ],
           "transitions": [
             {
-              "open": "query.any_animation_finished"
+              "open": "query.all_animations_finished"
             }
           ]
         },
@@ -37,7 +37,7 @@
           ],
           "transitions": [
             {
-              "closed": "query.any_animation_finished"
+              "closed": "query.all_animations_finished"
             }
           ]
         }
