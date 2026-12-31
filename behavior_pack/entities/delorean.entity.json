@@ -16,6 +16,15 @@
           "type": "bool",
           "default": false,
           "client_sync": true
+        },
+        "feuerpheoniy:destination_year": {
+          "type": "int",
+          "range": [
+            1885,
+            2100
+          ],
+          "default": 1985,
+          "client_sync": true
         }
       },
       "menu_category": {
@@ -89,6 +98,31 @@
       "feuerpheoniy:close_doors": {
         "set_property": {
           "feuerpheoniy:doors_open": false
+        }
+      },
+      "feuerpheoniy:set_destination_1885": {
+        "set_property": {
+          "feuerpheoniy:destination_year": 1885
+        }
+      },
+      "feuerpheoniy:set_destination_1955": {
+        "set_property": {
+          "feuerpheoniy:destination_year": 1955
+        }
+      },
+      "feuerpheoniy:set_destination_1985": {
+        "set_property": {
+          "feuerpheoniy:destination_year": 1985
+        }
+      },
+      "feuerpheoniy:set_destination_2015": {
+        "set_property": {
+          "feuerpheoniy:destination_year": 2015
+        }
+      },
+      "feuerpheoniy:set_destination_2025": {
+        "set_property": {
+          "feuerpheoniy:destination_year": 2025
         }
       }
     }
